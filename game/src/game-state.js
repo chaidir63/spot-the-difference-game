@@ -2,9 +2,12 @@ import { SCENES, dailySceneIndex } from './scenes-data.js';
 import { findDifferenceAt } from './difference-engine.js';
 export const MODES=['campaign','blitz','zen'];
 export function createState(mode='campaign',scene=0,records={}) {
- return {mode,scene,found:[],score:0,streak:0,misses:0,hints:3,time:mode==='blitz'?90:SCENES[scene].time,elapsed:0,complete:false,failed:false,hint:null,records:{...records},event:null,serial:0,daily:false};
+ return {mode,scene,found:[],score:0,streak:0,misses:0,hints:3,time:mode==='blitz'?90:SCENES[scene].time,elapsed:0,complete:false,failed:false,hint:null,records:{...records},event:null,lastFind:null,serial:0,daily:false};
 }
-function announce(state,event){return {...state,serial:state.serial+1,event:{...event,serial:state.serial+1}};}
+function announce(state,event){
+ const announcement={...event,serial:state.serial+1};
+ return {...state,serial:announcement.serial,event:announcement,lastFind:['find','win'].includes(event.type)?announcement:state.lastFind};
+}
 export function apply(state,move) {
  const scene=SCENES[state.scene];
  if(move.type==='mode'&&MODES.includes(move.mode))return createState(move.mode,0,state.records);

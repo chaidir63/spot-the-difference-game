@@ -14,6 +14,7 @@ export function renderHud(state,date){
  write('time-label',state.mode==='blitz'?'BLITZ COUNTDOWN':state.mode==='zen'?'NO RUSH':'SCENE CLOCK');
  el('time-fill').style.width=(state.mode==='zen'?100:state.time/(state.mode==='blitz'?90:scene.time)*100)+'%';
  document.querySelector('.time-card').classList.toggle('pressure',state.mode!=='zen'&&state.time<15);
+ document.body.classList.toggle('blitz-pressure',state.mode==='blitz'&&state.time<15);
  write('timer-caption',state.mode==='zen'?'A quiet moment. All yours.':state.mode==='blitz'?'90 seconds. Keep the hunt alive.':state.time<15?'Last seconds. Make them count!':'Take your time. Trust your eyes.');
  write('score',String(state.score).padStart(4,'0'));write('streak','✦ '+state.streak+' STREAK');
  write('misses',state.misses+' miss'+(state.misses===1?'':'es')+(state.misses?' · streak resets':' · keep it clean'));

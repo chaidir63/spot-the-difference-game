@@ -21,7 +21,7 @@ export function renderPanels(state){
   }).join('');
   if(state.hint){
    const p=differenceRegion(scene,scene.changes.find(c=>c.id===state.hint.id),side);
-   layer.innerHTML+='<div class="hint-ring" style="left:'+p.x/560*100+'%;top:'+p.y/350*100+'%"><span>HINT · LOOK HERE</span></div>';
+   layer.innerHTML+='<div class="hint-ring '+(p.y>265?'above ':'')+(p.x<80?'near-left ':p.x>480?'near-right ':'')+'" style="left:'+p.x/560*100+'%;top:'+p.y/350*100+'%"><span>HINT · LOOK HERE</span></div>';
   }
  }
  previousMarks=key;

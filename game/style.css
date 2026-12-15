@@ -7,3 +7,20 @@
 header{height:70px}.scene-heading{height:88px}h2{font-size:32px}.board{aspect-ratio:560/310}.panel-label{font-size:14px}.action-bar{height:60px}.legend{height:32px;gap:20px;font-size:12px;letter-spacing:.2px}.legend>b{font-size:10px}.journey{height:74px}footer{height:24px}.chapter-title{font-size:11px}.panel-label span{font-size:12px}@media(min-width:1350px){.scene-heading{height:88px}}
 
 .found-line{font-size:15px}.legend{font-size:13px;gap:18px}.daily span{font-size:12px}.daily b{font-size:14px}.daily small{font-size:10px}.scene-buttons button{font-size:14px}
+
+/* Feedback remains readable in a single frame and with reduced motion. */
+.floating-label{font-size:17px;letter-spacing:.3px;padding:10px 16px;border-width:3px;box-shadow:0 4px 0 #183e3e44}
+.particle{width:9px;height:9px;border:1px solid #fff0c9}
+.find-burst-ring{position:absolute;width:68px;height:68px;margin:-34px 0 0 -34px;border:4px solid #fff3b5;outline:2px solid #258775;border-radius:50%;box-shadow:0 0 0 5px #ffffff44}
+.hint-ring{width:72px;height:72px;border:6px dashed #fff2a4;outline:3px solid #765021;box-shadow:0 0 0 5px #fff7dd99}
+.hint-ring span{font-size:13px;padding:5px 9px;border:2px solid #765021;background:#fff2a4;color:#493814;margin-top:7px}
+.hint-ring.above span{top:auto;bottom:100%;margin:0 0 7px}
+.hint-ring.near-left span{left:8px;transform:none}
+.hint-ring.near-right span{left:auto;right:8px;transform:none}
+.time-card.pressure{border:3px solid var(--red);border-radius:12px;padding:9px 14px;background:#fff0dc;box-shadow:0 0 0 3px #c6484222}
+.pressure #timer{animation:none;opacity:1;color:#ac302e;font-weight:900}
+.pressure #timer-caption{color:#8a3430;font-weight:bold}
+.blitz-pressure:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:8;border:6px solid var(--red)}
+.blitz-pressure .time-card{animation:pressureBeat .9s ease-in-out infinite}
+@keyframes pressureBeat{50%{box-shadow:0 0 0 6px #c6484238}}
+@media(prefers-reduced-motion:reduce){.blitz-pressure .time-card{animation:none}}
