@@ -1,0 +1,1 @@
+{"name":"twin-harbour","private":true,"type":"module","scripts":{"test":"node scripts/test.mjs","capture":"node scripts/capture.mjs","start":"node serve.ts"}}

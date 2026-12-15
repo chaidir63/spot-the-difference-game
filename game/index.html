@@ -1,19 +1,16 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Block Dodger</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  /* Read aloud, never shown: the status line screen readers announce. */
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-</style>
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f3e7"><title>12 Scenes x 7 Differences: Twin Harbour Spot-the-Difference, 5 Change Types, 3 Modes, 3 Hints</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
 <body>
-<canvas id="game" aria-label="Block Dodger: move the paddle left and right to dodge falling blocks and catch coins"></canvas>
-<p id="status" role="status" aria-live="polite"></p>
+<div class="shell">
+<header><div class="brand"><span class="brand-icon">⚓</span><div><h1>Twin Harbour<span>SPOT THE DIFFERENCE</span></h1></div></div><div class="edition"><b>12 scenes. 84 little secrets.</b><span>A postcard puzzle collection</span></div><nav aria-label="Game modes"><button data-mode="campaign" class="active">Campaign <kbd>C</kbd></button><button data-mode="blitz">ϟ Blitz <kbd>B</kbd></button><button data-mode="zen">Zen <kbd>Z</kbd></button></nav><button id="sound" class="icon-button" aria-label="Toggle sound (M)">♪ OFF</button></header>
+<main>
+<section class="scene-heading"><div class="scene-copy"><div id="eyebrow" class="eyebrow"></div><h2 id="scene-title"></h2><p id="scene-description"></p></div><div class="hunt-progress"><div class="found-line"><span id="found-count">FOUND 0/7</span><div id="pips"></div></div><div id="remaining">7 <span>LEFT</span></div></div><div class="time-card"><div><span id="time-label">SCENE CLOCK</span><b id="timer">02:30</b></div><div class="time-track"><i id="time-fill"></i></div><span id="timer-caption">Take your time. Trust your eyes.</span></div></section>
+<section class="boards" aria-label="Find seven differences between these two pictures"><article class="picture"><div class="panel-label"><b><em>A</em> ORIGINAL</b><span>Look closely…</span></div><div class="board" id="left" data-side="left" tabindex="0" aria-label="Original picture. Arrow keys aim, Enter marks."></div></article><article class="picture"><div class="panel-label"><b><em>B</em> CHANGED</b><span>…seven things have changed.</span></div><div class="board" id="right" data-side="right" tabindex="0" aria-label="Changed picture. Arrow keys aim, Enter marks."></div></article></section>
+<section class="action-bar"><div class="score-block"><span>SCORE</span><b id="score">0000</b></div><div class="streak-block"><span id="streak">✦ 0 STREAK</span><small id="misses">0 misses · keep it clean</small></div><div class="live-message" id="message" role="status" aria-live="polite">Seven tiny changes. One good pair of eyes.</div><button id="hint" class="primary"><span>⌕</span> Hint <kbd>H</kbd><b id="hints">3 / 3</b></button><button id="next" class="primary" hidden>Next postcard → <kbd>N</kbd></button><button id="retry" hidden>Try again ↻</button></section>
+<section class="legend"><b>5 WAYS TO CHANGE</b><span>◌ MISSING</span><span>◈ RECOLOURED</span><span>↔ MOVED</span><span>↗ RESIZED</span><span>✧ SYMBOL SWAPPED</span><small>Click either picture</small></section>
+<section class="journey" aria-label="Chapter map"><div class="journey-title"><b>YOUR<br>JOURNEY</b><span>12 SCENES × 7</span></div><div id="chapters"></div><button class="daily" id="daily"><span>✷ DAILY CONTRACT</span><b id="daily-name"></b><small id="daily-date"></small></button></section>
+<footer><span>← ↑ ↓ → aim &nbsp; <kbd>Enter</kbd> mark &nbsp; <kbd>H</kbd> hint &nbsp; <kbd>M</kbd> sound</span><span id="chapter-note">CHAPTER 01 / 03 · THE SUNNY SHORE</span><span>Made for curious eyes. ♡</span></footer>
+</main></div><div id="effects" aria-hidden="true"></div>
 <script type="module" src="./src/main.js"></script>
-</body>
-</html>
+</body></html>

@@ -1,5 +1,6 @@
 [
-  { "name": "1-start.jpg", "query": "?shot=start&seed=1" },
-  { "name": "2-play.jpg", "query": "?shot=play&seed=1" },
-  { "name": "3-end.jpg", "query": "?shot=end&seed=1" }
+ {"name":"1-cover.jpg","query":"?shot=cover&seed=1"},
+ {"name":"2-deep-hunt.jpg","query":"?shot=deep&seed=1"},
+ {"name":"3-chapter-map.jpg","query":"?shot=map&seed=1"},
+ {"name":"4-blitz.jpg","query":"?shot=blitz&seed=1"}
 ]
