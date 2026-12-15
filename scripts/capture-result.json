@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "gameHash": "64d06f25e5a69b277b8ecc1d8f81efb079de41ef4551b2c1acfd992bda180e9e",
+  "browserFinds": 84,
+  "captures": [
+    {
+      "name": "1-cover.jpg",
+      "bytes": 194571,
+      "width": 1280,
+      "height": 720,
+      "sha256": "c81de0dd3cea47670f43ed0e6559fcc89992cf867706fffbeb8693a9e5d5f480"
+    },
+    {
+      "name": "2-deep-hunt.jpg",
+      "bytes": 194499,
+      "width": 1280,
+      "height": 720,
+      "sha256": "619e0a0410e56ee88fa16a2b0572a24973e1651fa205cf3617dcb433428b8f29"
+    },
+    {
+      "name": "3-chapter-map.jpg",
+      "bytes": 216047,
+      "width": 1280,
+      "height": 720,
+      "sha256": "3e81ab45642de3228caaf30e06a005eb96c3acf198a88d3c8653639263408b04"
+    },
+    {
+      "name": "4-blitz.jpg",
+      "bytes": 210741,
+      "width": 1280,
+      "height": 720,
+      "sha256": "31cfb5d962b28e26e33aa46b7098e2beba74ea2ca2cf8d6a823312da40ae1b0c"
+    }
+  ],
+  "externalRequests": 0,
+  "browserErrors": 0,
+  "mode": "file"
+}

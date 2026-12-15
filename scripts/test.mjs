@@ -69,3 +69,60 @@ for(const [hints,misses,expected] of [[1,0,2],[3,0,1],[0,3,1]]){
 let expired=createState('blitz');for(const c of SCENES[0].changes)expired=apply(expired,{type:'mark',...differenceRegion(SCENES[0],c)});
 expired=apply(expired,{type:'tick',dt:91});assert(expired.failed);assert.deepEqual(apply(expired,{type:'next'}),expired);
 console.log('PASS full 12-scene campaign: 84 more finds / 36 stars / 1-, 2-, 3-star ranks / no advancing expired Blitz');
+
+// Chapter 1 target pixels and mutation amounts are locked to the submitted v1 model.
+const baseline=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('./fixtures/chapter-one-v1.json',import.meta.url),'utf8'));
+const targetSnapshot=scene=>({targets:scene.changes.map(change=>{const original=scene.objects.find(object=>object.id===change.id);return {id:original.id,kind:original.kind,x:original.x,y:original.y,colour:original.colour,scale:original.scale,...(original.kind==='sign'?{symbol:original.symbol}:{})};}),changes:scene.changes});
+assert.deepEqual(SCENES.slice(0,4).map(targetSnapshot),baseline);
+const requiredLandmarks=[
+ ['fish-market','lighthouse','sailboat'],['bakery-front','tea-terrace','bread-sign'],
+ ['observatory-dome','telescope-deck','star-chart'],['greenhouse','rose-arch','garden-beds'],
+ ['station-canopy','train-carriage','platform-edge'],['receding-pier','beach-umbrella','lifebuoy'],
+ ['tall-bookshelves','library-ladder','reading-lamps','globe','woven-rug'],['red-barn','split-rail-fence','hay-bales','farm-animals'],
+ ['ferris-wheel','striped-tent','ticket-booth'],['diagonal-banks','arched-bridge','canal-boat'],
+ ['mountain-range','alpine-chalet','wood-store'],['central-clocktower','square-fountain','bicycle-rack'],
+];
+const { paintProp }=await import('../game/src/prop-art.js');
+const shapeCounts=[];
+for(const scene of SCENES){
+ const left=paintScene(scene,scene.objects),right=paintScene(scene,buildChangedObjects(scene));
+ assert(!/undefined|NaN|Infinity/.test(left+right),scene.name+' has invalid SVG attributes');
+ const background=paintScene(scene,scene.objects.filter(object=>object.kind==='backdrop'));
+ const changedBackground=paintScene(scene,buildChangedObjects(scene).filter(object=>object.kind==='backdrop'));
+ assert.equal(background,changedBackground,'both panels must use exactly the same backdrop and framing');
+ for(const name of requiredLandmarks[scene.index])assert(background.includes('data-landmark="'+name+'"'),scene.name+' needs '+name);
+ const count=(left.match(/<(?:path|rect|circle|ellipse|line|text) /g)||[]).length;shapeCounts.push(count);
+ assert(count>=200,scene.name+' needs study-worthy detail');
+ for(const object of scene.objects.filter(object=>object.kind!=='backdrop'))assert(paintProp(object).length>0,'unknown prop '+object.kind);
+ if(scene.chapter>0){
+  for(const change of scene.changes){
+   const target=scene.objects.find(object=>object.id===change.id);
+   assert(target.scale<=(scene.chapter===1?.68:.48));
+   assert(scene.objects.some(object=>object.id==='neighbour-'+change.id&&object.kind===target.kind));
+   assert(differenceRegion(scene,change).r>=17,'small artwork must keep a generous hit region');
+   if(change.type==='MOVED')assert(Math.abs(change.patch.x-target.x)<=(scene.chapter===1?14:9));
+   if(change.type==='RESIZED')assert(change.patch.scale/target.scale<=(scene.chapter===1?1.23:1.16)+1e-9);
+  }
+ }
+ // Even an off-centre click near the edge of every region works on both panels.
+ for(const side of ['left','right'])for(const change of scene.changes){
+  const region=differenceRegion(scene,change,side),state=apply(createState('zen',scene.index),{type:'mark',side,x:region.x+region.r*.8,y:region.y});
+  assert.deepEqual(state.found,[change.id]);
+ }
+}
+const chapterScales=[0,1,2].map(chapter=>SCENES.filter(scene=>scene.chapter===chapter).reduce((sum,scene)=>sum+scene.objects[1].scale,0)/4);
+assert(chapterScales[1]<chapterScales[0]*.7);assert(chapterScales[2]<chapterScales[1]*.72);
+const colourDistance=(left,right)=>Math.hypot(...[1,3,5].map(offset=>parseInt(left.slice(offset,offset+2),16)-parseInt(right.slice(offset,offset+2),16)));
+const chapterColourDeltas=[0,1,2].map(chapter=>SCENES.filter(scene=>scene.chapter===chapter).flatMap(scene=>scene.changes.filter(change=>change.type==='RECOLOURED').map(change=>colourDistance(scene.objects.find(object=>object.id===change.id).colour,change.patch.colour))));
+const averages=chapterColourDeltas.map(deltas=>deltas.reduce((sum,value)=>sum+value,0)/deltas.length);
+assert(averages[0]>averages[1]&&averages[1]>averages[2]);
+assert(Math.min(...chapterColourDeltas[2])>=25,'chapter 3 recolours must remain discernible');
+for(const name of ['cover','deep','map','blitz']){
+ const state=stageScreenshot(name);assert.equal(state.lastFind.id,state.found.at(-1));assert.equal(state.lastFind.type,'find');
+ if(name==='deep'){assert.equal(state.event.type,'miss');assert(state.hint);assert(state.lastFind.serial<state.event.serial);}
+}
+assert.throws(()=>validateScene({...SCENES[0],changes:SCENES[0].changes.map((change,index)=>index===2?{...change,patch:{colour:SCENES[0].objects.find(object=>object.id===change.id).colour}}:change)}));
+assert.throws(()=>validateScene({...SCENES[0],objects:SCENES[0].objects.map(object=>object.id==='flowers'?{...object,x:488,y:115}:object)}));
+console.log('PASS 12 distinct scene families; '+shapeCounts.join('/')+' painted shapes; identical panel backdrops; no unknown props');
+console.log('PASS v1 chapter-1 target/mutation equality; target scales '+chapterScales.map(value=>value.toFixed(4)).join(' → ')+'; mean recolour deltas '+averages.map(value=>value.toFixed(2)).join(' → ')+'; 168 off-centre finds; frozen feedback retains last real find');
+await import('./test-feedback.mjs');

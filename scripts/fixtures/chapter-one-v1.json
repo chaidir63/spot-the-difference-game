@@ -1,0 +1,450 @@
+[
+  {
+    "targets": [
+      {
+        "id": "pennant",
+        "kind": "flag",
+        "x": 68,
+        "y": 54,
+        "colour": "#ef765d",
+        "scale": 1
+      },
+      {
+        "id": "shop-sign",
+        "kind": "sign",
+        "x": 239,
+        "y": 119,
+        "colour": "#fff0bd",
+        "scale": 1,
+        "symbol": "fish"
+      },
+      {
+        "id": "quay-light",
+        "kind": "lantern",
+        "x": 488,
+        "y": 115,
+        "colour": "#ffdf7c",
+        "scale": 1
+      },
+      {
+        "id": "cargo",
+        "kind": "basket",
+        "x": 106,
+        "y": 259,
+        "colour": "#e6aa65",
+        "scale": 1
+      },
+      {
+        "id": "pail",
+        "kind": "bucket",
+        "x": 327,
+        "y": 302,
+        "colour": "#61b8b0",
+        "scale": 1
+      },
+      {
+        "id": "flowers",
+        "kind": "plant",
+        "x": 446,
+        "y": 277,
+        "colour": "#eb8c9f",
+        "scale": 1
+      },
+      {
+        "id": "gull",
+        "kind": "bird",
+        "x": 372,
+        "y": 59,
+        "colour": "#fff4d5",
+        "scale": 1
+      }
+    ],
+    "changes": [
+      {
+        "id": "pennant",
+        "type": "MISSING",
+        "patch": {
+          "visible": false
+        }
+      },
+      {
+        "id": "shop-sign",
+        "type": "SYMBOL SWAPPED",
+        "patch": {
+          "symbol": "star"
+        }
+      },
+      {
+        "id": "quay-light",
+        "type": "RECOLOURED",
+        "patch": {
+          "colour": "#ed7774"
+        }
+      },
+      {
+        "id": "cargo",
+        "type": "RESIZED",
+        "patch": {
+          "scale": 1.48
+        }
+      },
+      {
+        "id": "pail",
+        "type": "MOVED",
+        "patch": {
+          "x": 356
+        }
+      },
+      {
+        "id": "flowers",
+        "type": "RECOLOURED",
+        "patch": {
+          "colour": "#f5ca57"
+        }
+      },
+      {
+        "id": "gull",
+        "type": "MISSING",
+        "patch": {
+          "visible": false
+        }
+      }
+    ]
+  },
+  {
+    "targets": [
+      {
+        "id": "pennant",
+        "kind": "flag",
+        "x": 74,
+        "y": 68,
+        "colour": "#f292ac",
+        "scale": 0.982
+      },
+      {
+        "id": "shop-sign",
+        "kind": "sign",
+        "x": 250,
+        "y": 125,
+        "colour": "#fff0bd",
+        "scale": 0.982,
+        "symbol": "heart"
+      },
+      {
+        "id": "quay-light",
+        "kind": "lantern",
+        "x": 483,
+        "y": 117,
+        "colour": "#ffdf7c",
+        "scale": 0.982
+      },
+      {
+        "id": "cargo",
+        "kind": "bread",
+        "x": 94,
+        "y": 283,
+        "colour": "#e6aa65",
+        "scale": 0.982
+      },
+      {
+        "id": "pail",
+        "kind": "bucket",
+        "x": 344,
+        "y": 309,
+        "colour": "#61b8b0",
+        "scale": 0.982
+      },
+      {
+        "id": "flowers",
+        "kind": "plant",
+        "x": 461,
+        "y": 278,
+        "colour": "#eb8c9f",
+        "scale": 0.982
+      },
+      {
+        "id": "gull",
+        "kind": "bird",
+        "x": 347,
+        "y": 61,
+        "colour": "#fff4d5",
+        "scale": 0.982
+      }
+    ],
+    "changes": [
+      {
+        "id": "pennant",
+        "type": "RECOLOURED",
+        "patch": {
+          "colour": "#9b9fc7"
+        }
+      },
+      {
+        "id": "shop-sign",
+        "type": "SYMBOL SWAPPED",
+        "patch": {
+          "symbol": "star"
+        }
+      },
+      {
+        "id": "quay-light",
+        "type": "RESIZED",
+        "patch": {
+          "scale": 1.39444
+        }
+      },
+      {
+        "id": "cargo",
+        "type": "MOVED",
+        "patch": {
+          "x": 123
+        }
+      },
+      {
+        "id": "pail",
+        "type": "RECOLOURED",
+        "patch": {
+          "colour": "#9b9fc7"
+        }
+      },
+      {
+        "id": "flowers",
+        "type": "MISSING",
+        "patch": {
+          "visible": false
+        }
+      },
+      {
+        "id": "gull",
+        "type": "MISSING",
+        "patch": {
+          "visible": false
+        }
+      }
+    ]
+  },
+  {
+    "targets": [
+      {
+        "id": "pennant",
+        "kind": "flag",
+        "x": 95,
+        "y": 123,
+        "colour": "#df9974",
+        "scale": 0.964
+      },
+      {
+        "id": "shop-sign",
+        "kind": "sign",
+        "x": 242,
+        "y": 145,
+        "colour": "#fff0bd",
+        "scale": 0.964,
+        "symbol": "star"
+      },
+      {
+        "id": "quay-light",
+        "kind": "lantern",
+        "x": 487,
+        "y": 117,
+        "colour": "#ffdf7c",
+        "scale": 0.964
+      },
+      {
+        "id": "cargo",
+        "kind": "telescope",
+        "x": 111,
+        "y": 286,
+        "colour": "#e6aa65",
+        "scale": 0.964
+      },
+      {
+        "id": "pail",
+        "kind": "bucket",
+        "x": 350,
+        "y": 309,
+        "colour": "#61b8b0",
+        "scale": 0.964
+      },
+      {
+        "id": "flowers",
+        "kind": "plant",
+        "x": 445,
+        "y": 279,
+        "colour": "#eb8c9f",
+        "scale": 0.964
+      },
+      {
+        "id": "gull",
+        "kind": "bird",
+        "x": 328,
+        "y": 60,
+        "colour": "#fff4d5",
+        "scale": 0.964
+      }
+    ],
+    "changes": [
+      {
+        "id": "pennant",
+        "type": "RESIZED",
+        "patch": {
+          "scale": 1.3688799999999999
+        }
+      },
+      {
+        "id": "shop-sign",
+        "type": "SYMBOL SWAPPED",
+        "patch": {
+          "symbol": "moon"
+        }
+      },
+      {
+        "id": "quay-light",
+        "type": "MOVED",
+        "patch": {
+          "x": 516
+        }
+      },
+      {
+        "id": "cargo",
+        "type": "RECOLOURED",
+        "patch": {
+          "colour": "#f0c94e"
+        }
+      },
+      {
+        "id": "pail",
+        "type": "MISSING",
+        "patch": {
+          "visible": false
+        }
+      },
+      {
+        "id": "flowers",
+        "type": "MISSING",
+        "patch": {
+          "visible": false
+        }
+      },
+      {
+        "id": "gull",
+        "type": "RECOLOURED",
+        "patch": {
+          "colour": "#f0c94e"
+        }
+      }
+    ]
+  },
+  {
+    "targets": [
+      {
+        "id": "pennant",
+        "kind": "flag",
+        "x": 155,
+        "y": 92,
+        "colour": "#e69abb",
+        "scale": 0.946
+      },
+      {
+        "id": "shop-sign",
+        "kind": "sign",
+        "x": 251,
+        "y": 149,
+        "colour": "#fff0bd",
+        "scale": 0.946,
+        "symbol": "flower"
+      },
+      {
+        "id": "quay-light",
+        "kind": "lantern",
+        "x": 490,
+        "y": 118,
+        "colour": "#ffdf7c",
+        "scale": 0.946
+      },
+      {
+        "id": "cargo",
+        "kind": "watering",
+        "x": 94,
+        "y": 286,
+        "colour": "#e6aa65",
+        "scale": 0.946
+      },
+      {
+        "id": "pail",
+        "kind": "bucket",
+        "x": 321,
+        "y": 309,
+        "colour": "#61b8b0",
+        "scale": 0.946
+      },
+      {
+        "id": "flowers",
+        "kind": "plant",
+        "x": 467,
+        "y": 281,
+        "colour": "#eb8c9f",
+        "scale": 0.946
+      },
+      {
+        "id": "gull",
+        "kind": "bird",
+        "x": 376,
+        "y": 55,
+        "colour": "#fff4d5",
+        "scale": 0.946
+      }
+    ],
+    "changes": [
+      {
+        "id": "pennant",
+        "type": "MOVED",
+        "patch": {
+          "x": 184
+        }
+      },
+      {
+        "id": "shop-sign",
+        "type": "SYMBOL SWAPPED",
+        "patch": {
+          "symbol": "star"
+        }
+      },
+      {
+        "id": "quay-light",
+        "type": "RECOLOURED",
+        "patch": {
+          "colour": "#e57b83"
+        }
+      },
+      {
+        "id": "cargo",
+        "type": "MISSING",
+        "patch": {
+          "visible": false
+        }
+      },
+      {
+        "id": "pail",
+        "type": "MISSING",
+        "patch": {
+          "visible": false
+        }
+      },
+      {
+        "id": "flowers",
+        "type": "RECOLOURED",
+        "patch": {
+          "colour": "#e57b83"
+        }
+      },
+      {
+        "id": "gull",
+        "type": "RESIZED",
+        "patch": {
+          "scale": 1.3433199999999998
+        }
+      }
+    ]
+  }
+]

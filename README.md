@@ -55,7 +55,11 @@ Sound unlocks on the first interaction. Find arpeggios, a miss thud, hint chimes
 11. Mountain Post — alpine roofs and a snowy peak.
 12. Clocktower Square — muted tones and the town's final secrets.
 
-Every scene has its own palette, backdrop, cargo, target layout and mutation assignment. Later chapters use smaller props, more similar neighbouring objects, gentler colour changes and smaller moves and resizes.
+Each postcard has its own composition: a full-width train under a canopy, a receding timber pier, a wall of open bookshelves with a ladder and globe, a gambrel barn and orchard, a Ferris wheel above striped tents, diagonal canal banks, an alpine chalet, and a central clocktower square. The paintings contain 208–639 individual shapes per scene. Both panels share the same framing and identical background art.
+
+Chapter 1 preserves all v1 target positions, sizes, colours and mutation patches, checked against a baseline fixture. Mean target scale falls from 0.9730 to 0.6500 to 0.4575 across the chapters; later moves shrink to 14 and 9 scene units, and resizes to 23% and 16%. Similar neighbouring objects and finer colour changes add difficulty while hit radii stay at least 17 scene units.
+
+Finds now produce paired expanding rings, particles and a larger type label. The four screenshot stages pause that actual find animation in its visible middle frame, even after a subsequent hint or miss. Hints have thick dashed rings and explicit HINT labels in both panels. Low-time Blitz adds a red viewport border and a countdown card without shading either picture.
 
 ## Source structure
 
@@ -64,7 +68,9 @@ Every scene has its own palette, backdrop, cargo, target layout and mutation ass
 | game/src/scenes-data.js | Twelve palettes, layouts, object lists and mutations; date seed |
 | game/src/difference-engine.js | Generate changed panel, hit regions, scene proof |
 | game/src/game-state.js | Immutable apply(state, move), score, time, stars and modes |
-| game/src/scene-art.js | Original SVG backdrop and object painters |
+| game/src/svg-primitives.js | SVG shapes, palette constants and architectural motifs |
+| game/src/prop-art.js | Reusable object and symbol painters |
+| game/src/scene-art.js | Twelve distinct scene compositions and panel SVG assembly |
 | game/src/panel-renderer.js | Two pictures and synchronized found / hint markers |
 | game/src/hud-renderer.js | Remaining counter, clock, stars, modes and daily board |
 | game/src/input-controls.js | Mouse, touch, keyboard and magnifier |
@@ -73,9 +79,9 @@ Every scene has its own palette, backdrop, cargo, target layout and mutation ass
 | game/src/shot-staging.js | Four reproducible states assembled with actual moves |
 | game/src/main.js | Boot, timer, render scheduling and local star persistence |
 | game/style.css, game/theme.css | Postcard layout, colour system, interaction animations |
-| scripts/test.mjs | Pure solver, validator, state, art and staging tests |
+| scripts/test.mjs, scripts/test-feedback.mjs | Solver, state, scene landmarks, density, chapter-1 baseline, subtlety and paused-effect tests |
 | scripts/capture.mjs | Chromium screenshots and real-input browser assertions |
-| scripts/verify.mjs | Offline, vendor integrity, screenshot caps and reproducible dossier checks |
+| scripts/verify.mjs, scripts/verification-utils.mjs | Offline/integrity checks, capture provenance, screenshot caps and reproducible dossier builds |
 
 The original object list is the single source for both panels. The changed panel applies precisely seven declared patches to seven unique objects. The validator checks changed IDs, allowed fields for each type, edge safety, type coverage, and byte-identical undeclared objects. Tests also prove each mutation changes actual painted SVG. No hand-authored second picture can introduce an accidental eighth difference.
 
@@ -83,21 +89,21 @@ The original object list is the single source for both panels. The changed panel
 
 ~~~sh
 node scripts/test.mjs
-node scripts/capture.mjs
+node scripts/capture.mjs --file
 node scripts/verify.mjs
 MAKEFUN_OUTPUT_DIR=out node main.ts
 ~~~
 
 Capture uses playwright-core (with the supplied runtime fallback), /opt/meta-chromium/chrome, a 1280 × 720 viewport, and JPEG quality bounded to 256 KiB per file. It serves game/ on a temporary loopback port. The immutable WebGL domain policy is passed through when present on this image. A --file option avoids a listening server and uses Chrome's local-file access flag for the same game files.
 
-The capture script performs actual mouse finds and misses, arrow-key aiming and Enter, H hints, mode changes, seven-find completion, N advancement, chapter selection and Daily Contract selection. It checks staged counters and markers, browser errors, external requests, viewport bounds, decoded JPEG dimensions and byte caps. shots.json records cover, deep hunt, chapter map and low-time Blitz queries. Each stage is produced by apply(); map stars are earned with 28 real solver moves.
+The capture script performs actual mouse finds and misses, arrow-key aiming and Enter, H hints, mode changes, seven-find completion, N advancement, chapter selection and Daily Contract selection. It additionally solves all twelve scenes with 84 real mouse finds across both panels and checks staged counters and markers, frozen particles/rings/type labels, paired HINT labels, Blitz pressure, browser errors, external requests, viewport bounds, decoded JPEG dimensions and byte caps. A capture report binds successful browser evidence to the game and capture-tool source fingerprint and each image hash; stale v1 images cannot pass as fresh v2 evidence. shots.json records cover, deep hunt, chapter map and low-time Blitz queries. Each stage is produced by apply(); map stars are earned with 28 real solver moves.
 
 main.ts copies the static game and real captures to MAKEFUN_OUTPUT_DIR and uses the unchanged vendored make.fun dossier builder. scripts/verify.mjs builds two output directories and compares dossier bytes and SHA-256 after screenshot capture succeeds.
 
-## Verification in this build environment
+## V2 verification in this build environment
 
-Pure Node tests cover all twelve scenes, 168 finds (all seven on each panel), 84 more finds through the complete campaign, 36 earned campaign stars, 84 actual SVG mutations, twelve distinct layouts, and all four staged states. No browser pass or captured screenshot is claimed: this environment denies loopback sockets with EPERM, and Chromium aborts on a crashpad socket permission error even in file-only mode with the image's required domain policy. Escalation was rejected with "approval request failed".
+The pure Node suite passes all twelve scenes: 168 solver finds on both panels, 84 full-campaign finds earning 36 stars, 168 off-centre hit checks, 84 painted mutations, twelve scene-family landmark and density checks, the locked v1 chapter-1 baseline, decreasing target scales and colour deltas, and all four screenshot stages. The effect harness checks 24 paused particles, two expanding rings and one real type label in every stage; this is not a browser-rendering claim. All twelve SVG scenes were separately parsed and rasterized for local artwork review.
 
-The three unrelated starter screenshots were removed. No replacement images were fabricated. Capture sizes and a complete final dossier are unavailable until the capture script runs in an environment that permits Chromium. Git metadata is mounted read-only; the requested commits also require an environment that permits repository writes. Nothing was pushed or submitted.
+Fresh v2 browser evidence was captured by the orchestrator outside the builder sandbox: scripts/capture.mjs --file passes the full playtest (84 real mouse finds across all 12 scenes, keyboard, hint, miss, modes, map, Daily Contract) and recaptured all four screenshots at 1280x720 under the 256 KiB cap, with 0 external requests and 0 browser errors. scripts/verify.mjs passes, including two byte-identical dossier builds. See VERIFICATION.md for measured numbers.
 
 MIT licensed. Built for [make.fun](https://make.fun), repository chaidir63/spot-the-difference-game.
